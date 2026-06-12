@@ -284,6 +284,7 @@ function renderResults() {
           <input type="number" min="0" inputmode="numeric" data-result="${match.id}" data-side="home" value="${result.home}" aria-label="Goles de ${match.home}" />
           <span>-</span>
           <input type="number" min="0" inputmode="numeric" data-result="${match.id}" data-side="away" value="${result.away}" aria-label="Goles de ${match.away}" />
+          <button class="icon-button clear-result" type="button" data-clear-result="${match.id}" aria-label="Limpiar resultado de ${match.home} contra ${match.away}">×</button>
         </div>
       </article>
     `;
@@ -299,6 +300,17 @@ function renderResults() {
       const status = document.querySelector(`[data-result-status="${id}"]`);
       if (status) status.textContent = `Resultado: ${resultLabel(match)}`;
       renderDashboard();
+    });
+  });
+
+  document.querySelectorAll("[data-clear-result]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.clearResult;
+      delete state.results[id];
+      saveState();
+      renderDashboard();
+      renderResults();
+      if (currentPersonId) showPersonDetail(currentPersonId, { push: false });
     });
   });
 }
@@ -332,6 +344,16 @@ function renderBackup() {
     state = emptyState();
     saveState();
     renderAll();
+  });
+
+  $("#clearAllResults").addEventListener("click", () => {
+    const confirmed = confirm("¿Reiniciar todos los resultados reales y dejarlos como pendientes?");
+    if (!confirmed) return;
+    state.results = {};
+    saveState();
+    renderDashboard();
+    renderResults();
+    if (currentPersonId) showPersonDetail(currentPersonId, { push: false });
   });
 
   $("#closeDetail").addEventListener("click", () => {

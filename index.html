@@ -6,7 +6,7 @@
     <title>Quiniela Mundial 2026</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260612-github-images" />
+    <link rel="stylesheet" href="styles.css?v=20260612-reset-results" />
   </head>
   <body>
     <header class="topbar">
@@ -66,6 +66,9 @@
             <h2>Resultados reales</h2>
             <p>Anota goles. Si dejas un partido vacío, no cuenta todavía.</p>
           </div>
+          <div class="tools-row">
+            <button id="clearAllResults" class="danger-button" type="button">Reiniciar resultados</button>
+          </div>
           <div id="resultsList" class="match-list"></div>
         </section>
       </section>
@@ -89,8 +92,8 @@
       </section>
     </main>
 
-    <script src="data.js?v=20260612-github-images"></script>
-    <script src="app.js?v=20260612-github-images"></script>
+    <script src="data.js?v=20260612-reset-results"></script>
+    <script src="app.js?v=20260612-reset-results"></script>
     <script>
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.getRegistrations().then((registrations) => {
