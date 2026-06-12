@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiniela Mundial 2026</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20260612-github-images" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Mundial 2026</p>
+        <h1>Quiniela familiar</h1>
+      </div>
+      <nav class="tabs" aria-label="Vistas">
+        <button class="tab is-active" data-view="dashboard">Tabla</button>
+        <button class="tab" data-view="results">Resultados</button>
+        <button class="tab" data-view="backup">Respaldo</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="dashboard" class="view is-active">
+        <div class="summary-grid">
+          <article class="metric">
+            <span>Partidos con resultado</span>
+            <strong id="playedCount">0</strong>
+          </article>
+          <article class="metric">
+            <span>Líder actual</span>
+            <strong id="leaderName">Sin datos</strong>
+          </article>
+          <article class="metric">
+            <span>Quinielas</span>
+            <strong id="predictionCount">0</strong>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Posiciones</h2>
+            <p>1 punto por acertar ganador o empate. Los pronósticos vienen de las fotos.</p>
+          </div>
+          <div id="standings" class="standings"></div>
+        </section>
+      </section>
+
+      <section id="person" class="view">
+        <section id="personDetail" class="panel detail-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="detailTitle">Detalle</h2>
+              <p>Pronóstico editable, resultado real y estado de cada partido.</p>
+            </div>
+            <button id="closeDetail" class="secondary-button" type="button">Volver a la tabla</button>
+          </div>
+          <div id="detailRows" class="detail-rows"></div>
+        </section>
+      </section>
+
+      <section id="results" class="view">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Resultados reales</h2>
+            <p>Anota goles. Si dejas un partido vacío, no cuenta todavía.</p>
+          </div>
+          <div id="resultsList" class="match-list"></div>
+        </section>
+      </section>
+
+      <section id="backup" class="view">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Respaldo</h2>
+            <p>Guarda o recupera todo lo capturado.</p>
+          </div>
+          <div class="backup-actions">
+            <button id="exportData" type="button">Exportar JSON</button>
+            <label class="file-button">
+              Importar JSON
+              <input id="importData" type="file" accept="application/json" />
+            </label>
+            <button id="resetData" class="danger-button" type="button">Borrar captura</button>
+          </div>
+          <textarea id="backupText" spellcheck="false" aria-label="Datos de respaldo"></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="data.js?v=20260612-github-images"></script>
+    <script src="app.js?v=20260612-github-images"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          registrations.forEach((registration) => registration.unregister());
+        });
+      }
+      if ("caches" in window) {
+        caches.keys().then((keys) => {
+          keys.forEach((key) => caches.delete(key));
+        });
+      }
+    </script>
+  </body>
+</html>
