@@ -6,6 +6,7 @@ const LEGACY_STORAGE_KEYS = [
 ];
 const PREDICTION_VERSION = "2026-06-12-richy-interleaved";
 const MATCH_ORDER_VERSION = "interleaved-left-right-v1";
+const RESULT_VERSION = "manual-results-v2";
 let currentPersonId = null;
 
 const emptyState = () => ({
@@ -13,6 +14,7 @@ const emptyState = () => ({
   predictions: structuredClone(PRELOADED_PREDICTIONS),
   predictionVersion: PREDICTION_VERSION,
   matchOrderVersion: MATCH_ORDER_VERSION,
+  resultVersion: RESULT_VERSION,
 });
 
 let state = loadState();
@@ -20,29 +22,23 @@ let state = loadState();
 const $ = (selector) => document.querySelector(selector);
 
 function loadState() {
-  const savedStates = [...LEGACY_STORAGE_KEYS, STORAGE_KEY]
-    .map((key) => localStorage.getItem(key))
-    .filter(Boolean)
-    .map((raw) => {
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return null;
-      }
-    })
-    .filter(Boolean);
-
-  if (!savedStates.length) return emptyState();
+  const saved = parseStoredState(localStorage.getItem(STORAGE_KEY));
 
   try {
-    const parsed = savedStates[savedStates.length - 1];
-    const mergedResults = Object.assign({}, ...savedStates.map((item) => item.results || {}));
+    const parsed = saved || parseLegacyState();
+    if (!parsed) return emptyState();
+
     const useSavedOrder = parsed.matchOrderVersion === MATCH_ORDER_VERSION;
     const useSavedPredictions = parsed.predictionVersion === PREDICTION_VERSION;
+    const useSavedResults = parsed.resultVersion === RESULT_VERSION;
     return {
       ...emptyState(),
       ...parsed,
-      results: useSavedOrder ? mergedResults : remapResultsFromColumnOrder(mergedResults),
+      results: useSavedResults
+        ? useSavedOrder
+          ? parsed.results || {}
+          : remapResultsFromColumnOrder(parsed.results || {})
+        : {},
       predictions: useSavedPredictions
         ? {
             ...structuredClone(PRELOADED_PREDICTIONS),
@@ -51,6 +47,7 @@ function loadState() {
         : structuredClone(PRELOADED_PREDICTIONS),
       predictionVersion: PREDICTION_VERSION,
       matchOrderVersion: MATCH_ORDER_VERSION,
+      resultVersion: RESULT_VERSION,
     };
   } catch {
     return emptyState();
@@ -60,7 +57,25 @@ function loadState() {
 function saveState() {
   state.predictionVersion = PREDICTION_VERSION;
   state.matchOrderVersion = MATCH_ORDER_VERSION;
+  state.resultVersion = RESULT_VERSION;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+}
+
+function parseStoredState(raw) {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+function parseLegacyState() {
+  return LEGACY_STORAGE_KEYS
+    .map((key) => parseStoredState(localStorage.getItem(key)))
+    .filter(Boolean)
+    .pop() || null;
 }
 
 function remapResultsFromColumnOrder(results) {
