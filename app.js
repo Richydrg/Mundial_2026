@@ -219,7 +219,6 @@ function renderDashboard() {
           <span class="person-name">${person.name}</span>
         </span>
         <span class="points">${person.points} pts</span>
-        <span class="status-text">${person.played} partidos jugados</span>
     </button>
   `).join("");
 
