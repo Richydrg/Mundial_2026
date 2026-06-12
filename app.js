@@ -194,7 +194,7 @@ function renderDashboard() {
   const playedCount = MATCHES.filter((match) => outcomeFromScore(state.results[match.id])).length;
 
   $("#playedCount").textContent = `${playedCount}/${MATCHES.length}`;
-  $("#leaderName").textContent = playedCount ? standings[0].name : "Sin resultados";
+  $("#leaderName").textContent = playedCount ? leaderLabel(standings) : "Sin resultados";
   $("#predictionCount").textContent = `${PARTICIPANTS.length} quinielas`;
 
   $("#standings").innerHTML = standings.map((person, index) => `
@@ -202,7 +202,6 @@ function renderDashboard() {
         <span class="rank">${index + 1}</span>
         <span>
           <span class="person-name">${person.name}</span>
-          <span class="person-meta">Ver pronóstico completo</span>
         </span>
         <span class="points">${person.points} pts</span>
         <span class="status-text">${person.played} partidos jugados</span>
@@ -212,6 +211,14 @@ function renderDashboard() {
   document.querySelectorAll(".standing-row").forEach((row) => {
     row.addEventListener("click", () => showPersonDetail(row.dataset.person));
   });
+}
+
+function leaderLabel(standings) {
+  const topScore = standings[0]?.points ?? 0;
+  return standings
+    .filter((person) => person.points === topScore)
+    .map((person) => person.name)
+    .join(", ");
 }
 
 function showPersonDetail(personId, options = {}) {

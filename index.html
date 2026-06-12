@@ -6,7 +6,7 @@
     <title>Quiniela Mundial 2026</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260612-reset-results" />
+    <link rel="stylesheet" href="styles.css?v=20260612-leaders-copy" />
   </head>
   <body>
     <header class="topbar">
@@ -41,7 +41,7 @@
         <section class="panel">
           <div class="panel-heading">
             <h2>Posiciones</h2>
-            <p>1 punto por acertar ganador o empate. Los pronósticos vienen de las fotos.</p>
+            <p>1 punto por acertar ganador o empate.</p>
           </div>
           <div id="standings" class="standings"></div>
         </section>
@@ -52,7 +52,6 @@
           <div class="panel-heading">
             <div>
               <h2 id="detailTitle">Detalle</h2>
-              <p>Pronóstico editable, resultado real y estado de cada partido.</p>
             </div>
             <button id="closeDetail" class="secondary-button" type="button">Volver a la tabla</button>
           </div>
@@ -92,8 +91,8 @@
       </section>
     </main>
 
-    <script src="data.js?v=20260612-reset-results"></script>
-    <script src="app.js?v=20260612-reset-results"></script>
+    <script src="data.js?v=20260612-leaders-copy"></script>
+    <script src="app.js?v=20260612-leaders-copy"></script>
     <script>
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.getRegistrations().then((registrations) => {
